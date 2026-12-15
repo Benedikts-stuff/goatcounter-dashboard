@@ -1,0 +1,32 @@
+# GoatCounter and the dashboard side by side; nginx (examples/nginx.conf) in front of both, on the same host.
+#   1. put the API key in ./goatcounter-api-key (the container runs as uid 1000: chown 1000 goatcounter-api-key; chmod 400 ...)
+#   2. docker compose up -d
+services:
+  goatcounter:
+    image: arp242/goatcounter:2.7.0
+    restart: unless-stopped
+    command: ["serve", "-automigrate", "-listen", ":8080", "-tls", "none"]
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["goatcounter-data:/home/goatcounter/goatcounter-data"]
+
+  dashboard:
+    build: ..                       # this repository
+    restart: unless-stopped
+    environment:
+      GOATCOUNTER_URL: http://goatcounter:8080
+      GOATCOUNTER_API_KEY_FILE: /run/secrets/goatcounter-api-key
+      DASHBOARD_BASE: /dashboard
+      # DASHBOARD_TZ: Europe/Berlin
+      # DASHBOARD_LANG: de
+    secrets: [goatcounter-api-key]
+    ports: ["127.0.0.1:8081:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+secrets:
+  goatcounter-api-key:
+    file: ./goatcounter-api-key
+
+volumes:
+  goatcounter-data: {}

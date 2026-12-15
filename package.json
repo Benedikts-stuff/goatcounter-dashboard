@@ -1,0 +1,16 @@
+{
+  "name": "goatcounter-dashboard",
+  "version": "0.1.0",
+  "description": "A bright, read-only tile dashboard for GoatCounter. No dependencies, no build step, no third-party requests.",
+  "license": "MIT",
+  "main": "server.js",
+  "bin": { "goatcounter-dashboard": "server.js" },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "DASHBOARD_DEMO=1 DASHBOARD_HOST=127.0.0.1 DASHBOARD_PORT=8080 node server.js",
+    "test": "node test/test.js"
+  },
+  "keywords": ["goatcounter", "analytics", "dashboard", "privacy", "self-hosted"],
+  "files": ["server.js", "lib/", "public/", "README.md", "LICENSE"]
+}
