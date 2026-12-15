@@ -105,6 +105,7 @@ All from the environment.
 | `DASHBOARD_AUTH` | `goatcounter` | `goatcounter` or `none`, see above. |
 | `DASHBOARD_BASE` | | The path the dashboard is served under, such as `/dashboard`. The page works under any path; this only lets the server answer with and without it. |
 | `DASHBOARD_TITLE` | the site's name | The title in the top bar. |
+| `DASHBOARD_OWN_HOSTS` | | Your site's own hosts, comma-separated (`example.com,www.example.com`; a name covers its subdomains). A referrer from one of them is a click from one of your pages to another and counts as "Direct", not as a source. |
 | `DASHBOARD_TZ` | the GoatCounter account's | The time zone for "today", the days and the hours (`Europe/Berlin`). GoatCounter's API reports hours in the time zone set for the key's account; the dashboard reads it and moves the hours if you set another one. |
 | `DASHBOARD_LANG` | `auto` | `en`, `de`, or `auto` (the browser's language). |
 | `DASHBOARD_CACHE_SECONDS` | `120` | How long an answer is kept before it is fetched again (in the background). |
@@ -121,7 +122,7 @@ GoatCounter counts **visitors** (a browser counts once per page per session). Th
   it is compared with the same days of the week before. The range (7, 30 or 90 days) is compared with the days before it.
 - **All time:** `/api/v0/stats/total` since the site's first visit.
 - **Sources:** `/api/v0/stats/toprefs`, grouped by host (`old.reddit.com` and `www.reddit.com` are `reddit.com`); "Direct /
-  unknown" is a visit without a referrer.
+  unknown" is a visit without a referrer, or from one of `DASHBOARD_OWN_HOSTS`.
 - **Countries, browsers, systems, screens, languages, campaigns, pages, events:** the matching `/api/v0/stats/...` lists over the
   range. Percentages are of the visitors in the range (one visitor may see several pages).
 - **Time of day, weekday:** the average over the range, in the dashboard's time zone.

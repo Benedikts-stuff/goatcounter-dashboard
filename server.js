@@ -25,6 +25,7 @@ const CFG = {
   auth: (env.DASHBOARD_AUTH || 'goatcounter').toLowerCase(),
   base: (env.DASHBOARD_BASE || '').replace(/\/+$/, ''),
   title: env.DASHBOARD_TITLE || '',
+  ownHosts: (env.DASHBOARD_OWN_HOSTS || '').split(',').map((h) => h.trim()).filter(Boolean),   // referrers from these count as direct
   tz: env.DASHBOARD_TZ || '',                          // empty: the time zone of the GoatCounter account the key belongs to
   lang: (env.DASHBOARD_LANG || 'auto').toLowerCase(),
   cacheMs: 1000 * +(env.DASHBOARD_CACHE_SECONDS || 120),
@@ -85,7 +86,7 @@ function numbers(host, range) {
   const now = Date.now();
   const refresh = () => {
     c.pending = fetchRaw(host, range, Date.now())
-      .then((raw) => { c.data = build(raw, { tz: CFG.tz, range, now: Date.now() }); c.at = Date.now(); c.error = null; })
+      .then((raw) => { c.data = build(raw, { tz: CFG.tz, range, now: Date.now(), ownHosts: CFG.ownHosts }); c.at = Date.now(); c.error = null; })
       .catch((e) => { c.error = e; if (e.code !== 'no_key') console.error('[dashboard] ' + (e.message || e)); })
       .finally(() => { c.pending = null; });
     return c.pending;

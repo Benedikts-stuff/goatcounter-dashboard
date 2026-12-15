@@ -81,6 +81,11 @@ const T = {
     assert.strictEqual(agg.refHost('https://old.reddit.com/r/x'), 'reddit.com');
     assert.strictEqual(agg.refHost('https://www.google.de/'), 'google');
     assert.strictEqual(agg.refHost('Hacker News'), 'Hacker News');
+    assert(agg.ownRef('https://apex.example.com/x', ['example.com']) && agg.ownRef('apex.example.com', ['apex.example.com']));
+    assert(!agg.ownRef('https://notexample.com/', ['example.com']) && !agg.ownRef('https://reddit.com/', []));
+    const own = agg.build({ total: { stats: [] }, toprefs: { stats: [{ name: '', count: 1 }, { name: 'https://game.example.com/impressum.html', count: 2 }, { name: 'https://www.reddit.com/r/a', count: 3 }] } }, { range: 7, now: Date.now(), tz: 'UTC', ownHosts: ['game.example.com'] });
+    assert.strictEqual(own.refs.direct, 3, 'own host counted as direct');
+    assert.deepStrictEqual(own.refs.rows.map((x) => x.name), ['reddit.com']);
     // Wednesday 2026-12-16, 10:00 in Berlin: the week began on Monday the 14th
     const now = Date.parse('2026-12-16T09:00:00Z');
     const days = ['2026-12-07', '2026-12-08', '2026-12-14', '2026-12-15'].map((day) => ({ day, hourly: Object.assign(new Array(24).fill(0), { 12: 10 }) }));
